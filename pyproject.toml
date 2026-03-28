@@ -1,0 +1,77 @@
+[project]
+name = "ttstat"
+version = "0.1.0"
+description = "Personal table tennis stats"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "requests",
+    "beautifulsoup4",
+    "sqlalchemy",
+    "python-dotenv",
+    "psycopg2-binary",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.5.1",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.15.7",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4"]
+ignore = ["E501", "B028", "B904"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.alembic]
+script_location = "alembic"
+prepend_sys_path = "."
+path_separator = "os"
+dotenv_file = ".env"
+sqlalchemy.url = "postgresql://user:pass@localhost/ttstat"
+
+[tool.alembic.post_write_hooks]
+# format using "black" - use the console_scripts runner, against the "black" entrypoint
+# hooks = black
+# black.type = console_scripts
+# black.entrypoint = black
+# black.options = -l 79 REVISION_SCRIPT_FILENAME
+
+# lint with attempts to fix using "ruff" - use the module runner, against the "ruff" module
+# hooks = ruff
+# ruff.type = module
+# ruff.module = ruff
+# ruff.options = check --fix REVISION_SCRIPT_FILENAME
+
+# Alternatively, use the exec runner to execute a binary found on your PATH
+# hooks = ruff
+# ruff.type = exec
+# ruff.executable = ruff
+# ruff.options = check --fix REVISION_SCRIPT_FILENAME
+
+[tool.alembic.logging]
+level = "WARNING"
+
+[tool.alembic.logger_alembic]
+level = "INFO"
+handlers = ""
+qualname = "alembic"
+
+[tool.alembic.logger_root]
+level = "WARNING"
+handlers = "console"
+qualname = ""
+
+[tool.alembic.logger_sqlalchemy]
+level = "WARNING"
+handlers = ""
+qualname = "sqlalchemy.engine"
